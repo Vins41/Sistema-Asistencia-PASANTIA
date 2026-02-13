@@ -1,0 +1,68 @@
+﻿@model IEnumerable<AsistenciaV._1.Models.Empleado>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="card mb-4 border-primary">
+    
+</div>
+<h1>Empleados</h1>
+
+<p>
+    <a asp-action="Create" class=" btn btn-primary">Agregar empleado</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Nombre
+            </th>
+            <th>
+                Apellido
+            </th>
+            <th>
+                Cargo
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Apellido)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OtrosDatos)
+            </td>
+            
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.Dni" class="btn btn-warning btn-sm">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.Dni" class="btn btn-info btn-sm">Detalles</a>
+                    <a asp-action="Delete" asp-route-id="@item.Dni" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<style>
+    /* Configuración de la imagen de fondo */
+    body {
+        background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('/images/fondo-empresa.png');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+
+    .content-box {
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 15px;
+        border-top: 5px solid #007bff;
+    }
+</style>
